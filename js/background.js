@@ -4,6 +4,7 @@
   const toggle = document.getElementById("background-toggle");
   if (!video || !toggle) return;
 
+  const caption = toggle.querySelector("span");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const connection = navigator.connection;
   let userPaused = false;
@@ -13,11 +14,13 @@
   const canPlay = () => !userPaused && !limited() && !document.hidden && !unavailable;
 
   function render(playing) {
-    toggle.hidden = false;
-    toggle.disabled = unavailable || limited();
+    const pausedBySystem = limited();
+    toggle.disabled = unavailable || pausedBySystem;
     toggle.dataset.state = playing ? "playing" : "paused";
     toggle.setAttribute("aria-pressed", String(playing));
-    toggle.querySelector("span").textContent = unavailable ? "Fondo no disponible" : limited() ? "Fondo en pausa" : playing ? "Pausar fondo" : "Reproducir fondo";
+    caption.textContent = unavailable ? "Fondo no disponible"
+      : pausedBySystem ? "Fondo en pausa"
+      : playing ? "Pausar fondo" : "Reproducir fondo";
   }
 
   function sync() {
@@ -55,5 +58,6 @@
   document.addEventListener("visibilitychange", sync);
   reducedMotion.addEventListener("change", sync);
   connection?.addEventListener?.("change", sync);
+  toggle.hidden = false;
   sync();
 })();
