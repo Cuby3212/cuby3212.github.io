@@ -14,17 +14,24 @@
   <meta property="og:url" content="https://cuby3212.github.io/">
   <meta property="og:image" content="https://cuby3212.github.io/images/avatar_cuby.jpg">
   <link rel="canonical" href="https://cuby3212.github.io/">
+  <link rel="alternate" hreflang="es" href="https://cuby3212.github.io/">
+  <link rel="alternate" hreflang="en" href="https://cuby3212.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://cuby3212.github.io/">
   <link rel="icon" href="images/avatar_cuby.jpg" type="image/jpeg">
   <link rel="preload" as="font" href="fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="media/garden-poster.webp">
-  <link rel="stylesheet" href="css/site.css?v=2">
-  <script src="js/background.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=3">
+  <script src="js/background.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#links">Ir a mis redes</a>
   <div class="backdrop" aria-hidden="true">
     <video id="background" class="backdrop-video" muted loop playsinline preload="none" poster="media/garden-poster.webp" data-desktop="media/garden-desktop.mp4" data-mobile="media/garden-mobile.mp4" disablepictureinpicture tabindex="-1"></video>
   </div>
+  <nav class="language-switch" aria-label="Idioma">
+    <a href="./" lang="es" hreflang="es" aria-label="Leer en español" aria-current="page">ES</a>
+    <a href="en/" lang="en" hreflang="en" aria-label="Read in English">EN</a>
+  </nav>
   <main class="profile">
     <header class="profile-header">
       <img class="profile-avatar" src="images/avatar_cuby.jpg" alt="Foto de Cuby3212" width="100" height="100" fetchpriority="high">
@@ -44,7 +51,7 @@
     </nav>
     <footer class="site-footer">
       <div class="footer-links"><a href="https://github.com/Cuby3212" rel="me noopener noreferrer">GitHub</a><span aria-hidden="true">·</span><a href="https://github.com/Cuby3212/cuby3212.github.io" rel="noopener noreferrer">Código</a><span aria-hidden="true">·</span><a href="https://github.com/Cuby3212/cuby3212.github.io/blob/main/images/CREDITOS.md" rel="noopener noreferrer">Créditos</a></div>
-      <button id="background-toggle" class="video-control" type="button" data-state="paused" aria-pressed="false" hidden disabled><svg class="pause-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="play-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><span>Reproducir fondo</span></button>
+      <button id="background-toggle" class="video-control" type="button" data-state="paused" data-text-play="Reproducir fondo" data-text-pause="Pausar fondo" data-text-limited="Fondo en pausa" data-text-error="Fondo no disponible" aria-pressed="false" hidden disabled><svg class="pause-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="play-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><span>Reproducir fondo</span></button>
     </footer>
   </main>
 </body>

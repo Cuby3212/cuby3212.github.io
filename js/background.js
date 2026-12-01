@@ -5,6 +5,7 @@
   if (!video || !toggle) return;
 
   const caption = toggle.querySelector("span");
+  const text = toggle.dataset;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const connection = navigator.connection;
   let userPaused = false;
@@ -18,9 +19,9 @@
     toggle.disabled = unavailable || pausedBySystem;
     toggle.dataset.state = playing ? "playing" : "paused";
     toggle.setAttribute("aria-pressed", String(playing));
-    caption.textContent = unavailable ? "Fondo no disponible"
-      : pausedBySystem ? "Fondo en pausa"
-      : playing ? "Pausar fondo" : "Reproducir fondo";
+    caption.textContent = unavailable ? text.textError
+      : pausedBySystem ? text.textLimited
+      : playing ? text.textPause : text.textPlay;
   }
 
   function sync() {

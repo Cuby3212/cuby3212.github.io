@@ -48,7 +48,7 @@ test('El fondo dispone de póster y vídeos locales sin precarga obligatoria', (
 test('Todos los recursos tienen referencias y se conservan sus licencias', () => {
   const project = fileURLToPath(root);
   const visited = new Set();
-  const pending = ['index.html', 'README.md', 'LICENSE.md'];
+  const pending = ['index.html', 'en/index.html', 'README.md', 'LICENSE.md'];
   while (pending.length) {
     const file = pending.pop();
     if (visited.has(file)) continue;
@@ -72,4 +72,24 @@ test('Todos los recursos tienen referencias y se conservan sus licencias', () =>
       assert.ok(visited.has(path), `Recurso sin referencia: ${path}`);
     }
   }
+});
+
+test('Las dos versiones tienen selector, idioma y textos accesibles traducidos', () => {
+  const english = readFileSync(new URL('en/index.html', root), 'utf8');
+  assert.match(html, /<html lang="es">/);
+  assert.match(english, /<html lang="en">/);
+  assert.match(html, /href="en\/" lang="en"/);
+  assert.match(english, /href="\.\.\/" lang="es"/);
+  assert.match(english, /My personal page, with all my social links\./);
+  assert.match(english, /aria-label="Social links"/);
+  assert.match(english, /Skip to my links/);
+  assert.match(english, /data-text-play="Play background"/);
+  assert.match(english, /data-text-pause="Pause background"/);
+  assert.match(english, /data-text-limited="Background paused"/);
+  assert.match(english, /data-text-error="Background unavailable"/);
+  assert.match(english, /images\/CREDITS\.md/);
+  assert.deepEqual(
+    [...english.matchAll(/class="link-card" href="([^"]+)"/g)].map(match => match[1]),
+    [...html.matchAll(/class="link-card" href="([^"]+)"/g)].map(match => match[1])
+  );
 });

@@ -53,3 +53,8 @@ h1 { margin:0; font-family:'Space Grotesk','DM Sans',sans-serif; font-size:44px;
 }
 @media(max-width:360px) { body { padding-inline:16px; } h1 { font-size:38px; } .link-card { padding-inline:14px; } }
 @media(forced-colors:active) { .backdrop { display:none; } body,.link-card { background:Canvas; color:CanvasText; border-color:CanvasText; } .profile-avatar { box-shadow:none; } .link-arrow { stroke:CanvasText; } }
+
+.language-switch { position:absolute; top:max(12px,env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right)); z-index:1; display:flex; gap:2px; padding:2px; border:1px solid #ffffff17; border-radius:999px; background:#19161bf5; font-size:11px; font-weight:600; }
+.language-switch a { display:grid; place-items:center; min-width:40px; min-height:40px; border-radius:999px; color:var(--muted); text-decoration:none; }
+.language-switch a[aria-current='page'] { color:var(--accent); background:#ff4fa31a; }
+@media(forced-colors:active) { .language-switch { background:Canvas; border-color:CanvasText; } .language-switch a[aria-current='page'] { outline:1px solid CanvasText; } }

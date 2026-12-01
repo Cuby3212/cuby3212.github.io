@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const source = readFileSync(new URL('../js/background.js', import.meta.url), 'utf8');
-function setup({ mobile = false, reduced = false, saveData = false, hidden = false, blocked = false, pending = null } = {}) {
+function setup({ mobile = false, reduced = false, saveData = false, hidden = false, blocked = false, pending = null, english = false } = {}) {
   const events = () => ({ listeners: {}, addEventListener(name, fn) { this.listeners[name] = fn; }, emit(name) { this.listeners[name]?.(); } });
   const reducedMotion = Object.assign(events(), { matches: reduced });
   const connection = Object.assign(events(), { saveData });
@@ -25,7 +25,10 @@ function setup({ mobile = false, reduced = false, saveData = false, hidden = fal
     }
   });
   const label = { textContent: '' };
-  const toggle = Object.assign(events(), { hidden: true, disabled: true, dataset: {}, attributes: {}, querySelector: () => label, setAttribute(name, value) { this.attributes[name] = value; } });
+  const labels = english
+    ? { textPlay: 'Play background', textPause: 'Pause background', textLimited: 'Background paused', textError: 'Background unavailable' }
+    : { textPlay: 'Reproducir fondo', textPause: 'Pausar fondo', textLimited: 'Fondo en pausa', textError: 'Fondo no disponible' };
+  const toggle = Object.assign(events(), { hidden: true, disabled: true, dataset: labels, attributes: {}, querySelector: () => label, setAttribute(name, value) { this.attributes[name] = value; } });
   const document = Object.assign(events(), { hidden, getElementById: name => name === 'background' ? video : toggle });
   runInNewContext(source, {
     document, navigator: { connection }, window: { matchMedia: query => query.includes('prefers-reduced') ? reducedMotion : { matches: mobile } }
@@ -123,4 +126,15 @@ test('Un fallo del archivo muestra el póster y no deja un control engañoso', (
   assert.equal(page.video.paused, true);
   assert.equal(page.toggle.disabled, true);
   assert.equal(page.label.textContent, 'Fondo no disponible');
+});
+
+test('Los controles del fondo también se muestran en inglés', () => {
+  const page = setup({ english: true });
+  assert.equal(page.label.textContent, 'Pause background');
+  page.toggle.emit('click');
+  assert.equal(page.label.textContent, 'Play background');
+  page.toggle.emit('click');
+  page.video.emit('error');
+  assert.equal(page.label.textContent, 'Background unavailable');
+  assert.equal(setup({ english: true, reduced: true }).label.textContent, 'Background paused');
 });
