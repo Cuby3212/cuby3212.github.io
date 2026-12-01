@@ -1,78 +1,51 @@
-<!DOCTYPE html>
-<html lang="es" class="theme-dark">
+<!doctype html>
+<html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<script>
-try {
-  const theme = localStorage.getItem("cuby-theme");
-  if (theme === "light" || theme === "dark") {
-    document.documentElement.classList.remove("theme-dark", "theme-light");
-    document.documentElement.classList.add("theme-" + theme);
-  }
-} catch {}
-</script>
-<title>Cuby socials</title>
-<meta name="description" content="Enlaces de Cuby3212">
-<meta name="theme-color" content="#100e14" id="theme-color-meta">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Cuby3212">
-<meta property="og:description" content="Enlaces de Cuby3212">
-<meta property="og:image" content="https://cuby3212.github.io/images/avatar_cuby.jpg">
-<meta property="og:url" content="https://cuby3212.github.io/">
-<meta property="og:type" content="website">
-<link rel="canonical" href="https://cuby3212.github.io/">
-<link rel="stylesheet" href="css/custom.css?v=profile-31">
-<link rel="stylesheet" href="css/mascots.css?v=profile-31">
-<link rel="preload" as="font" href="fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="images/avatar_cuby.jpg">
-<link rel="preload" as="image" href="images/background-poster.webp">
-<noscript><style>.page-controls { display:none; }</style></noscript>
-<link id="site-favicon" rel="icon" type="image/png" href="images/avatar.png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Todas las redes de Cuby3212 en un mismo sitio.">
+  <meta name="theme-color" content="#100d12">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Cuby socials</title>
+  <meta property="og:title" content="Cuby3212">
+  <meta property="og:description" content="Todas mis redes, en un mismo sitio.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cuby3212.github.io/">
+  <meta property="og:image" content="https://cuby3212.github.io/images/avatar_cuby.jpg">
+  <link rel="canonical" href="https://cuby3212.github.io/">
+  <link rel="icon" href="images/avatar_cuby.jpg" type="image/jpeg">
+  <link rel="preload" as="font" href="fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="media/garden-poster.webp">
+  <link rel="stylesheet" href="css/site.css?v=1">
+  <script src="js/background.js?v=1" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#social-links">Ir a mis redes</a>
-<div class="scene" aria-hidden="true"><div class="scene-landscape"></div><video id="background-video" class="scene-video" muted loop playsinline preload="none" poster="images/background-poster.webp" data-desktop="images/background.mp4" data-mobile="images/background-mobile.mp4" aria-hidden="true" disablepictureinpicture tabindex="-1"></video><div class="scene-lights"></div><div class="scene-shade"></div><div class="scene-particles"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="page-controls" aria-label="Ajustes de la página">
-<button type="button" id="motion-toggle" class="control" aria-label="Pausar animaciones" title="Pausar animaciones"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button>
-<button type="button" id="theme-toggle" class="control" aria-label="Cambiar tema" title="Cambiar tema"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button>
-</div>
-<main class="profile">
-<header class="profile-header">
-<a class="avatar-link" href="images/avatar_cuby.jpg" aria-label="Ver la foto de perfil"><img class="avatar" src="images/avatar_cuby.jpg" alt="Foto de Cuby3212" width="112" height="112" fetchpriority="high"></a>
-<h1><button type="button" id="secret-trigger" aria-label="Cuby3212; pulsa tres veces para descubrir una sorpresa" title="¿Y si pulsas tres veces?">Cuby3212</button></h1>
-<p class="bio">Mi página personal, con todas mis redes.</p>
-</header>
-<nav class="social-links" id="social-links" aria-label="Redes sociales">
-<a class="social-link" href="https://www.twitch.tv/cuby3212" rel="me noopener noreferrer"><span class="social-icon" aria-hidden="true"><img src="images/icons/twitch-color.svg" alt="" width="22" height="22"></span><span class="social-name">Twitch</span><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<a class="social-link" href="https://kick.com/Cuby3212" rel="me noopener noreferrer"><span class="social-icon" aria-hidden="true"><img src="images/icons/kick.svg" alt="" width="22" height="22"></span><span class="social-name">Kick</span><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<a class="social-link" href="https://youtube.com/@Cuby3212" rel="me noopener noreferrer"><span class="social-icon" aria-hidden="true"><img src="images/icons/youtube.svg" alt="" width="22" height="22"></span><span class="social-name">YouTube</span><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<a class="social-link" href="https://x.com/Cuby3212_" rel="me noopener noreferrer"><span class="social-icon" aria-hidden="true"><img src="images/icons/twitter-color.svg" alt="" width="22" height="22"></span><span class="social-name">X / Twitter</span><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<a class="social-link" href="https://bsky.app/profile/cuby3212.bsky.social" rel="me noopener noreferrer"><span class="social-icon" aria-hidden="true"><img src="images/icons/bluesky-color.svg" alt="" width="22" height="22"></span><span class="social-name">Bluesky</span><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<a class="social-link" href="https://www.reddit.com/user/Cuby_3212" rel="me noopener noreferrer"><span class="social-icon" aria-hidden="true"><img src="images/icons/reddit.svg" alt="" width="22" height="22"></span><span class="social-name">Reddit</span><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<a class="social-link" href="https://www.tiktok.com/@cuby3212" rel="me noopener noreferrer"><span class="social-icon" aria-hidden="true"><img src="images/icons/tiktok.svg" alt="" width="22" height="22"></span><span class="social-name">TikTok</span><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<a class="social-link" href="https://www.instagram.com/cuby3212" rel="me noopener noreferrer"><span class="social-icon" aria-hidden="true"><img src="images/icons/instagram-color.svg" alt="" width="22" height="22"></span><span class="social-name">Instagram</span><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<a class="social-link" href="https://pronombr.es/@Cuby3212" rel="me noopener noreferrer"><span class="social-icon" aria-hidden="true"><img src="images/icons/pronombr-es-color.svg" alt="" width="22" height="22"></span><span class="social-name">Pronombr.es</span><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-</nav>
-<footer class="profile-footer">
-<div class="footer-links"><a href="https://github.com/Cuby3212" rel="me noopener noreferrer">GitHub</a><span aria-hidden="true">·</span><a href="https://github.com/Cuby3212/cuby3212.github.io" rel="noopener noreferrer">Código</a><span aria-hidden="true">·</span><a href="https://github.com/Cuby3212/cuby3212.github.io/blob/main/images/CREDITOS.md" rel="noopener noreferrer">Créditos</a></div>
-<div class="clock-widget" aria-label="Hora actual">
-<span class="clock-row"><span class="clock-zone"><span aria-hidden="true"><img class="emoji-image" src="images/emoji/1f1ea-1f1f8.svg" alt="" width="16" height="16"></span> Península</span><span id="clock-peninsula">--:--</span></span>
-<span class="clock-row"><span class="clock-zone"><span aria-hidden="true"><img class="emoji-image" src="images/emoji/1f1ee-1f1e8.svg" alt="" width="16" height="16"></span> Canarias</span><span id="clock-canarias">--:--</span></span>
-</div>
-
-<p class="signature">Hecho con <img src="images/emoji/1fa77.svg" alt="amor" width="12" height="12"> en España</p>
-</footer>
-</main>
-<div class="footer-mascots" aria-hidden="true">
-<span class="mascot-sprite mascot-miku"></span>
-<span class="mascot-sprite mascot-teto"></span>
-<span class="mascot-sprite mascot-rin"></span>
-<span class="mascot-sprite mascot-len"></span>
-<span class="mascot-sprite mascot-luka"></span>
-</div>
-<script src="js/site.js?v=profile-31" defer></script>
+  <a class="skip-link" href="#links">Ir a mis redes</a>
+  <div class="backdrop" aria-hidden="true">
+    <video id="background" class="backdrop-video" muted loop playsinline preload="none" poster="media/garden-poster.webp" data-desktop="media/garden-desktop.mp4" data-mobile="media/garden-mobile.mp4" disablepictureinpicture tabindex="-1"></video>
+  </div>
+  <main class="profile">
+    <header class="profile-header">
+      <img class="profile-avatar" src="images/avatar_cuby.jpg" alt="Foto de Cuby3212" width="100" height="100" fetchpriority="high">
+      <h1>Cuby3212</h1>
+      <p>Mi página personal, con todas mis redes.</p>
+    </header>
+    <nav id="links" class="links" aria-label="Redes sociales">
+      <a class="link-card" href="https://www.twitch.tv/cuby3212" rel="me noopener noreferrer"><span class="link-icon" aria-hidden="true"><img src="images/icons/pink-twitch.svg" width="22" height="22" alt=""></span><span>Twitch</span><svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="link-card" href="https://kick.com/Cuby3212" rel="me noopener noreferrer"><span class="link-icon" aria-hidden="true"><img src="images/icons/pink-kick.svg" width="22" height="22" alt=""></span><span>Kick</span><svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="link-card" href="https://youtube.com/@Cuby3212" rel="me noopener noreferrer"><span class="link-icon" aria-hidden="true"><img src="images/icons/pink-youtube.svg" width="22" height="22" alt=""></span><span>YouTube</span><svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="link-card" href="https://x.com/Cuby3212_" rel="me noopener noreferrer"><span class="link-icon" aria-hidden="true"><img src="images/icons/pink-x.svg" width="22" height="22" alt=""></span><span>X / Twitter</span><svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="link-card" href="https://bsky.app/profile/cuby3212.bsky.social" rel="me noopener noreferrer"><span class="link-icon" aria-hidden="true"><img src="images/icons/pink-bluesky.svg" width="22" height="22" alt=""></span><span>Bluesky</span><svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="link-card" href="https://www.reddit.com/user/Cuby_3212" rel="me noopener noreferrer"><span class="link-icon" aria-hidden="true"><img src="images/icons/pink-reddit.svg" width="22" height="22" alt=""></span><span>Reddit</span><svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="link-card" href="https://www.tiktok.com/@cuby3212" rel="me noopener noreferrer"><span class="link-icon" aria-hidden="true"><img src="images/icons/pink-tiktok.svg" width="22" height="22" alt=""></span><span>TikTok</span><svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="link-card" href="https://www.instagram.com/cuby3212" rel="me noopener noreferrer"><span class="link-icon" aria-hidden="true"><img src="images/icons/pink-instagram.svg" width="22" height="22" alt=""></span><span>Instagram</span><svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="link-card" href="https://pronombr.es/@Cuby3212" rel="me noopener noreferrer"><span class="link-icon" aria-hidden="true"><img src="images/icons/pink-pronombr-es.svg" width="22" height="22" alt=""></span><span>Pronombr.es</span><svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+    <footer class="site-footer">
+      <div class="footer-links"><a href="https://github.com/Cuby3212" rel="me noopener noreferrer">GitHub</a><span aria-hidden="true">·</span><a href="https://github.com/Cuby3212/cuby3212.github.io" rel="noopener noreferrer">Código</a><span aria-hidden="true">·</span><a href="https://github.com/Cuby3212/cuby3212.github.io/blob/main/images/CREDITOS.md" rel="noopener noreferrer">Créditos</a></div>
+      <button id="background-toggle" class="video-control" type="button" data-state="paused" aria-pressed="false" hidden disabled><svg class="pause-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="play-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><span>Reproducir fondo</span></button>
+    </footer>
+  </main>
 </body>
 </html>

@@ -1,0 +1,55 @@
+@font-face {
+  font-family:'Space Grotesk';
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url('../fonts/space-grotesk-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family:'DM Sans';
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+  src:url('../fonts/dm-sans-latin.woff2') format('woff2');
+}
+:root { color-scheme:dark; font:400 16px/1.5 'DM Sans',system-ui,sans-serif; --text:#faf7f9; --muted:#b7adb5; --accent:#ff4fa3; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; min-height:100svh; display:grid; place-items:center; padding:64px max(20px,env(safe-area-inset-right)) 32px max(20px,env(safe-area-inset-left)); color:var(--text); background:#100d12; -webkit-tap-highlight-color:transparent; }
+a { color:inherit; text-underline-offset:4px; }
+button { font:inherit; cursor:pointer; }
+a,button { touch-action:manipulation; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+.skip-link { position:fixed; z-index:5; left:16px; top:12px; padding:10px 16px; background:#211b22; border-radius:8px; transform:translateY(-160%); }
+.skip-link:focus { transform:none; }
+.backdrop { position:fixed; inset:0; z-index:-1; pointer-events:none; background:#17121a url('../media/garden-poster.webp') center / cover no-repeat; }
+.backdrop::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,#10080cc7,#10080cbf 45%,#08070bf0); }
+.backdrop-video { display:block; width:100%; height:100%; object-fit:cover; opacity:0; }
+.backdrop-video.ready { opacity:1; }
+.profile { width:min(100%,440px); }
+.profile-header { text-align:center; margin-bottom:30px; }
+.profile-avatar { display:block; width:100px; height:100px; margin:0 auto 24px; object-fit:cover; border:3px solid #e8dce2b3; border-radius:50%; box-shadow:0 0 0 6px #ff4fa31a,0 8px 36px #ff4fa326; }
+h1 { margin:0; font-family:'Space Grotesk','DM Sans',sans-serif; font-size:44px; font-weight:700; line-height:1.2; letter-spacing:-2px; }
+.profile-header p { margin:16px 0 0; color:var(--muted); font-size:14px; }
+.links { display:grid; gap:11px; scroll-margin-top:20px; }
+.link-card { display:flex; align-items:center; gap:14px; min-height:62px; padding:10px 17px; color:var(--text); background:#19161bf5; border:1px solid #ffffff17; border-radius:17px; text-decoration:none; font-size:16px; font-weight:600; }
+.link-icon { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; background:#ffffff0d; border-radius:12px; }
+.link-icon img { display:block; width:22px; height:22px; object-fit:contain; }
+.link-arrow { flex:none; width:20px; height:20px; margin-left:auto; fill:none; stroke:#a99da7; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.site-footer { margin-top:24px; color:var(--muted); text-align:center; font-size:11px; }
+.footer-links { display:flex; align-items:center; justify-content:center; gap:12px; }
+.footer-links a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
+.video-control { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:6px 12px; border:0; background:transparent; color:var(--muted); font-size:11px; border-radius:8px; }
+.video-control svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.video-control .play-symbol,.video-control[data-state='paused'] .pause-symbol { display:none; }
+.video-control[data-state='paused'] .play-symbol { display:block; }
+.video-control:disabled { cursor:default; }
+@media(hover:hover) and (pointer:fine) {
+  .link-card:hover { background:#211a22; border-color:#ff4fa37a; }
+  .footer-links a:hover,.video-control:enabled:hover { color:var(--accent); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .link-card { transition:background-color .15s ease,border-color .15s ease; }
+}
+@media(max-width:360px) { body { padding-inline:16px; } h1 { font-size:38px; } .link-card { padding-inline:14px; } }
+@media(forced-colors:active) { .backdrop { display:none; } body,.link-card { background:Canvas; color:CanvasText; border-color:CanvasText; } .profile-avatar { box-shadow:none; } .link-arrow { stroke:CanvasText; } }

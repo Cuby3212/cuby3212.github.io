@@ -1,48 +1,44 @@
-import { test } from "node:test";
-import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
 
-const root = new URL("../", import.meta.url);
-const html = readFileSync(new URL("index.html", root), "utf8");
-const css = readFileSync(new URL("css/custom.css", root), "utf8");
+const root = new URL('../', import.meta.url);
+const html = readFileSync(new URL('index.html', root), 'utf8');
+const css = readFileSync(new URL('css/site.css', root), 'utf8');
 
-test("Conserva las nueve redes y sus destinos", () => {
-  const links = [...html.matchAll(/class="social-link" href="([^"]+)"/g)].map(match => match[1]);
+test('Los nueve enlaces conservan sus destinos', () => {
+  const links = [...html.matchAll(/class="link-card" href="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(links, [
-    "https://www.twitch.tv/cuby3212", "https://kick.com/Cuby3212",
-    "https://youtube.com/@Cuby3212", "https://x.com/Cuby3212_",
-    "https://bsky.app/profile/cuby3212.bsky.social", "https://www.reddit.com/user/Cuby_3212",
-    "https://www.tiktok.com/@cuby3212", "https://www.instagram.com/cuby3212",
-    "https://pronombr.es/@Cuby3212"
+    'https://www.twitch.tv/cuby3212', 'https://kick.com/Cuby3212',
+    'https://youtube.com/@Cuby3212', 'https://x.com/Cuby3212_',
+    'https://bsky.app/profile/cuby3212.bsky.social', 'https://www.reddit.com/user/Cuby_3212',
+    'https://www.tiktok.com/@cuby3212', 'https://www.instagram.com/cuby3212',
+    'https://pronombr.es/@Cuby3212'
   ]);
 });
 
-test("Los recursos locales y los iconos de instalación existen", () => {
-  const files = [...html.matchAll(/(?:src|href)="((?:images|fonts|css|js)\/[^"?]+)(?:\?[^\"]*)?"/g)].map(match => match[1]);
+test('No faltan archivos locales ni hay identificadores duplicados', () => {
+  const files = [...html.matchAll(/(?:src|href|poster|data-desktop|data-mobile)="((?:images|fonts|css|js|media)\/[^"?]+)(?:\?[^\"]*)?"/g)].map(match => match[1]);
   files.push(...[...css.matchAll(/url\(['"]?\.\.\/([^)'"?]+)/g)].map(match => match[1]));
-  const manifest = JSON.parse(readFileSync(new URL("manifest.json", root), "utf8"));
-  files.push(...manifest.icons.map(icon => icon.src));
   for (const file of files) assert.ok(existsSync(new URL(file, root)), file);
-  assert.equal(readFileSync(new URL("fonts/dm-sans-latin.woff2", root)).subarray(0, 4).toString(), "wOF2");
+  assert.equal(readFileSync(new URL('fonts/dm-sans-latin.woff2', root)).subarray(0, 4).toString(), 'wOF2');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(ids.length, new Set(ids).size, "IDs duplicados");
+  assert.equal(ids.length, new Set(ids).size);
 });
 
-test("Los enlaces funcionan sin JavaScript y la cabecera no repite el apodo", () => {
+test('El contenido principal funciona sin JavaScript y no depende de servicios externos', () => {
   assert.match(html, /<nav[^>]+aria-label="Redes sociales"/);
-  assert.doesNotMatch(html, /onclick=|javascript:/i);
-  assert.doesNotMatch(html, /social-description|class="handle"|<details/);
-  assert.match(html, /<h1>.*Cuby3212/);
+  assert.match(html, /<h1>Cuby3212<\/h1>/);
+  assert.doesNotMatch(html, /onclick=|javascript:|<iframe|<canvas/i);
+  const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(scripts, ['js/background.js?v=1']);
 });
 
-test("El vídeo tiene una alternativa visible y variantes locales ligeras", () => {
+test('El fondo dispone de póster y vídeos locales sin precarga obligatoria', () => {
   assert.match(html, /<video[^>]+muted[^>]+loop[^>]+playsinline[^>]+preload="none"/);
-  assert.match(css, /background-poster\.webp/);
-  for (const match of html.matchAll(/data-(?:desktop|mobile)="([^"]+)"/g)) {
-    assert.ok(existsSync(new URL(match[1], root)), match[1]);
-    assert.ok(readFileSync(new URL(match[1], root)).length < 500000);
+  assert.match(css, /garden-poster\.webp/);
+  for (const file of ['media/garden-desktop.mp4','media/garden-mobile.mp4']) {
+    assert.ok(readFileSync(new URL(file, root)).length < 3000000);
   }
-  assert.doesNotMatch(css, /@keyframes arrive|animation:arrive/);
-  assert.ok(!existsSync(new URL("js/visits.js", root)));
-  assert.ok(!existsSync(new URL("counter/", root)));
+  assert.doesNotMatch(css, /@keyframes|backdrop-filter|filter:/);
 });

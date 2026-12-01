@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/avatar.gif" alt="Cuby socials" width="200" height="200"/>
+  <img src="images/avatar_cuby.jpg" alt="Cuby socials" width="200" height="200"/>
 </p>
 
 # Cuby socials
@@ -10,7 +10,7 @@
 
 ## Español
 
-Esta es mi página personal, donde puedes encontrar todas mis redes en un mismo sitio. Se ha creado a partir de [LittleLink](https://littlelink.io) como alternativa de código abierto a servicios como Linktree.
+Esta es mi página personal, donde puedes encontrar todas mis redes en un mismo sitio.
 
 La web se ha desarrollado con HTML, CSS y JavaScript y está alojada en [GitHub Pages](https://pages.github.com/).
 
@@ -22,7 +22,7 @@ El código está disponible bajo [licencia MIT](LICENSE.md). Puedes consultar la
 
 ## English
 
-This is my personal page, where you can find all my social links in one place. It was built from [LittleLink](https://littlelink.io) as an open-source alternative to services like Linktree.
+This is my personal page, where you can find all my social links in one place.
 
 The site was developed with HTML, CSS and JavaScript and is hosted on [GitHub Pages](https://pages.github.com/).
 
