@@ -2,19 +2,14 @@
 
 [Español](CREDITOS.md) | [English](CREDITS.md)
 
-## Fondos
+## Diseño y tipografía
 
-Los fondos se han obtenido de [Unsplash](https://unsplash.com/license) y se han convertido a WebP.
+- Diseño inspirado en [Lennaax](https://lennax.lat/), de [Akuah](https://akuah.lat/).
+- DM Sans, de The DM Sans Project Authors, bajo [SIL Open Font License](../fonts/OFL.txt).
 
-| Fondo | Autor y fuente |
-| --- | --- |
-| Primavera | [Amanda da Silva](https://unsplash.com/photos/TDkRPaNzyBo) |
-| Verano | [Erwan Hesry](https://unsplash.com/photos/XW3cd0CdUSo) |
-| Otoño | [Ryan Liu](https://unsplash.com/photos/EpyJ6JL4BaI) |
-| Invierno | [Harri P](https://unsplash.com/photos/L8p9qMMiCWs) |
-| Navidad | [Kate Shashina](https://unsplash.com/photos/Dmczd2VgaHk) |
-| Año Nuevo | [Anne Nygård](https://unsplash.com/photos/jrBwmFbIRFw) |
-| Halloween | [Alex Dadukin](https://unsplash.com/photos/ov2w7IuNjnE) |
+## Fondo
+
+Vídeo y póster creados a partir de una fotografía de [Ryan Liu](https://unsplash.com/photos/EpyJ6JL4BaI), de [Unsplash](https://unsplash.com/license), con movimiento y desenfoque añadidos.
 
 ## Personajes
 

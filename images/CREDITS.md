@@ -2,19 +2,14 @@
 
 [Español](CREDITOS.md) | [English](CREDITS.md)
 
-## Backgrounds
+## Design and typeface
 
-The backgrounds were sourced from [Unsplash](https://unsplash.com/license) and converted to WebP.
+- Design inspired by [Lennaax](https://lennax.lat/), by [Akuah](https://akuah.lat/).
+- DM Sans, by The DM Sans Project Authors, under the [SIL Open Font License](../fonts/OFL.txt).
 
-| Background | Author and source |
-| --- | --- |
-| Spring | [Amanda da Silva](https://unsplash.com/photos/TDkRPaNzyBo) |
-| Summer | [Erwan Hesry](https://unsplash.com/photos/XW3cd0CdUSo) |
-| Autumn | [Ryan Liu](https://unsplash.com/photos/EpyJ6JL4BaI) |
-| Winter | [Harri P](https://unsplash.com/photos/L8p9qMMiCWs) |
-| Christmas | [Kate Shashina](https://unsplash.com/photos/Dmczd2VgaHk) |
-| New Year | [Anne Nygård](https://unsplash.com/photos/jrBwmFbIRFw) |
-| Halloween | [Alex Dadukin](https://unsplash.com/photos/ov2w7IuNjnE) |
+## Background
+
+Video and poster made from a photo by [Ryan Liu](https://unsplash.com/photos/EpyJ6JL4BaI) on [Unsplash](https://unsplash.com/license), with added motion and blur.
 
 ## Characters
 
